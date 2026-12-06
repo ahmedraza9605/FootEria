@@ -36,6 +36,12 @@ jobs:
             echo "::error::EXPO_TOKEN GitHub Actions secret is missing or empty."
             exit 1
           fi
+
+          expo_identity="$(eas whoami)"
+          if [[ ! "$expo_identity" =~ ^(Logged[[:space:]]+in[[:space:]]+as[[:space:]]+)?@?hamzali1029$ ]]; then
+            echo "::error::EXPO_TOKEN must authenticate as hamzali1029. Update the GitHub Actions secret."
+            exit 1
+          fi
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
