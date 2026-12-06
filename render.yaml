@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: shopease-recommendation-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_SHARED_SECRET
+        sync: false
+      - key: PORT
+        value: 3000

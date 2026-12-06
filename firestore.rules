@@ -1,0 +1,152 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{productId} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidProduct();
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isCustomer(userId);
+      allow create: if isCustomer(userId) && isValidCustomerProfile();
+      allow list, update, delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow get, list: if request.auth != null
+        && resource.data.customerUid == request.auth.uid;
+      allow create: if isValidOrder();
+      allow update, delete: if false;
+    }
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    function isCustomer(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidCustomerProfile() {
+      let profile = request.resource.data;
+      return profile.keys().hasAll([
+            "uid",
+            "fullName",
+            "email",
+            "mobileNumber",
+            "createdAt"
+          ])
+          && profile.keys().hasOnly([
+            "uid",
+            "fullName",
+            "email",
+            "mobileNumber",
+            "createdAt"
+          ])
+          && profile.uid == request.auth.uid
+          && profile.fullName is string
+          && profile.fullName.size() >= 2
+          && profile.email is string
+          && profile.email == request.auth.token.email
+          && profile.mobileNumber is string
+          && profile.mobileNumber.matches("^\\+?[0-9]{7,15}$")
+          && profile.createdAt is timestamp;
+    }
+
+    function isValidOrder() {
+      let order = request.resource.data;
+      return request.auth != null
+          && order.keys().hasAll([
+            "customerUid",
+            "orderNumber",
+            "customerName",
+            "phoneNumber",
+            "address",
+            "city",
+            "postalCode",
+            "items",
+            "subtotal",
+            "deliveryFee",
+            "total",
+            "createdAt"
+          ])
+          && order.keys().hasOnly([
+            "customerUid",
+            "orderNumber",
+            "customerName",
+            "phoneNumber",
+            "address",
+            "city",
+            "postalCode",
+            "items",
+            "subtotal",
+            "deliveryFee",
+            "total",
+            "createdAt"
+          ])
+          && order.customerUid == request.auth.uid
+          && order.orderNumber is string
+          && order.orderNumber.matches("^ORD-[0-9]{6}$")
+          && order.customerName is string
+          && order.customerName.size() >= 2
+          && order.phoneNumber is string
+          && order.phoneNumber.matches("^\\+?[0-9]{7,15}$")
+          && order.address is string
+          && order.address.size() >= 10
+          && order.city is string
+          && order.city.size() >= 2
+          && order.postalCode is string
+          && order.postalCode.matches("^[0-9]{5}$")
+          && order.items is list
+          && order.items.size() > 0
+          && order.items.size() <= 50
+          && order.subtotal is number
+          && order.subtotal >= 0
+          && order.deliveryFee is number
+          && order.deliveryFee >= 0
+          && order.total is number
+          && order.total == order.subtotal + order.deliveryFee
+          && order.createdAt is string;
+    }
+
+    function isValidProduct() {
+      let product = request.resource.data;
+      return product.keys().hasAll([
+            "title",
+            "price",
+            "description",
+            "category",
+            "image",
+            "sizes",
+            "stock",
+            "featured",
+            "rating",
+            "ratingCount"
+          ])
+          && product.title is string
+          && product.title.size() > 0
+          && product.description is string
+          && product.description.size() > 0
+          && product.price is number
+          && product.price > 0
+          && product.category in [
+            "Men's Leather Shoes",
+            "Men's Jackets",
+            "Women's Jackets"
+          ]
+          && product.image is string
+          && product.image.matches("https?://.+")
+          && product.sizes is list
+          && product.sizes.size() > 0
+          && product.stock is int
+          && product.stock >= 0
+          && product.featured is bool
+          && product.rating is number
+          && product.rating >= 0
+          && product.ratingCount is int
+          && product.ratingCount >= 0;
+    }
+  }
+}
