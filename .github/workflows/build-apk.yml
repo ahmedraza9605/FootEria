@@ -38,6 +38,7 @@ jobs:
           fi
 
           expo_identity="$(eas whoami)"
+          printf 'Expo identity returned by eas whoami: %s\n' "$expo_identity"
           if [[ ! "$expo_identity" =~ ^(Logged[[:space:]]+in[[:space:]]+as[[:space:]]+)?@?hamzali1029$ ]]; then
             echo "::error::EXPO_TOKEN must authenticate as hamzali1029. Update the GitHub Actions secret."
             exit 1
