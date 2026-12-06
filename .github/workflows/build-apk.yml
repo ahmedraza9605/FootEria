@@ -37,12 +37,17 @@ jobs:
             exit 1
           fi
 
-          expo_identity="$(eas whoami)"
-          expo_username="${expo_identity%%$'\n'*}"
-          if [[ ! "$expo_username" =~ ^hamzali1029([[:space:]]|$) ]]; then
-            echo "::error::EXPO_TOKEN must authenticate as hamzali1029. Update the GitHub Actions secret."
+          expo_identity="$(eas whoami 2>&1)"
+          first_line="$(printf '%s\n' "$expo_identity" | head -n 1 | tr -d '\r')"
+          actual_user="${first_line%% *}"
+          actual_user="${actual_user#@}"
+
+          if [[ "$actual_user" != "hamzali1029" ]]; then
+            echo "::error::Expo account mismatch."
             exit 1
           fi
+
+          echo "Expo authentication verified for hamzali1029."
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
