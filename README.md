@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ShopEase
 
 ![Expo SDK 57](https://img.shields.io/badge/Expo-SDK%2057-000020.svg?style=flat&logo=expo&logoColor=white)
@@ -278,3 +279,6 @@ The product grid renders a non-trivial component per cell — an image, badges, 
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+=======
+# FootEria
+>>>>>>> 6d657d0fa38a8cbf07263498c766723cae02f44f
