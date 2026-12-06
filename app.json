@@ -47,8 +47,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "c5896c9c-3987-4fc1-af19-e6ff1e885864"
+        "projectId": "28477508-fb51-4da8-94db-8e0e56a99cef"
       }
-    }
+    },
+    "owner": "hamzali1029"
   }
 }
