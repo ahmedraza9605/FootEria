@@ -278,7 +278,8 @@ Add your application screenshots inside the `screenshots` folder.
 ## 👨‍💻 Developer
 
 **Hamza Ali**
-
+**Muhammad Ahmed Raza**
+GitHub: [@ahmedraza9605](https://github.com/ahmedraza9605)
 GitHub: [@hamzaali7006](https://github.com/hamzaali7006)
 
 Project: [FootEria Repository](https://github.com/hamzaali7006/FootEria)
